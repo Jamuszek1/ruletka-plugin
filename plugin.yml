@@ -1,0 +1,21 @@
+name: Ruletka
+version: 1.0.0
+main: pl.twojserwer.ruletka.RuletkaPlugin
+api-version: '1.21'
+description: Ruletka na rudy i banknoty Paper Money
+author: TwojSerwer
+softdepend: [PaperMoney, Vault]
+
+commands:
+  ruleta:
+    description: Otwiera ruletke (przedmiot w glownej rece)
+    usage: /ruleta [inspect|reload]
+    permission: ruleta.use
+
+permissions:
+  ruleta.use:
+    description: Pozwala grac w ruletke
+    default: true
+  ruleta.admin:
+    description: Pozwala uzywac /ruleta inspect i /ruleta reload
+    default: op

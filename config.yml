@@ -1,0 +1,162 @@
+# ==========================================================
+#  Ruletka - konfiguracja
+#  Kody kolorow: uzywaj & (np. &6 &e &l). Po zmianach: /ruleta reload
+# ==========================================================
+
+# true  = komunikat o wyniku widzi caly serwer (Bukkit.broadcastMessage)
+# false = komunikat dostaje tylko gracz, ktory gral
+broadcast: true
+
+# ----------------------------------------------------------
+#  Animacja
+# ----------------------------------------------------------
+animation:
+  steps: 34       # ile przesuniec tasmy (wiecej = dluzsze losowanie)
+  slowdown: 8     # o ile ticków zwalnia tasma na koncu (0 = stala predkosc)
+
+# ----------------------------------------------------------
+#  Kolory: nazwa, mnoznik wygranej i waga szansy
+#  Szansa = weight / suma wag.  7 + 1 + 7 = 15  ->  7/15, 1/15, 7/15
+# ----------------------------------------------------------
+colors:
+  red:
+    display: "&c&lCZERWONE"
+    multiplier: 2
+    weight: 7
+  green:
+    display: "&a&lZIELONE"
+    multiplier: 14
+    weight: 1
+  black:
+    display: "&8&lCZARNE"
+    multiplier: 2
+    weight: 7
+
+# ----------------------------------------------------------
+#  Dozwolone rudy i surowce (nazwy materialow Bukkit, wielkimi literami)
+#  Dodaj np. DIAMOND_BLOCK, jesli chcesz pozwolic na bloki.
+# ----------------------------------------------------------
+allowed-items:
+  # wegiel
+  - COAL
+  - COAL_ORE
+  - DEEPSLATE_COAL_ORE
+  # miedz
+  - RAW_COPPER
+  - COPPER_INGOT
+  - COPPER_ORE
+  - DEEPSLATE_COPPER_ORE
+  # zelazo
+  - RAW_IRON
+  - IRON_INGOT
+  - IRON_ORE
+  - DEEPSLATE_IRON_ORE
+  # zloto
+  - RAW_GOLD
+  - GOLD_INGOT
+  - GOLD_ORE
+  - DEEPSLATE_GOLD_ORE
+  - NETHER_GOLD_ORE
+  # redstone
+  - REDSTONE
+  - REDSTONE_ORE
+  - DEEPSLATE_REDSTONE_ORE
+  # lazuryt
+  - LAPIS_LAZULI
+  - LAPIS_ORE
+  - DEEPSLATE_LAPIS_ORE
+  # szmaragd
+  - EMERALD
+  - EMERALD_ORE
+  - DEEPSLATE_EMERALD_ORE
+  # diament
+  - DIAMOND
+  - DIAMOND_ORE
+  - DEEPSLATE_DIAMOND_ORE
+  # netheryt
+  - NETHERITE_INGOT
+  - NETHERITE_SCRAP
+  - ANCIENT_DEBRIS
+  # kwarc
+  - QUARTZ
+  - NETHER_QUARTZ_ORE
+
+# ----------------------------------------------------------
+#  Rozpoznawanie banknotu z pluginu [1.21.4] Paper Money
+#  Wszystkie WYPELNIONE warunki musza pasowac jednoczesnie.
+#  Puste ("") = warunek nie jest sprawdzany.
+#
+#  JAK WYCIAGNAC DANE PRAWDZIWEGO BANKNOTU:
+#    1) /papermoney 100   -> wez banknot do glownej reki
+#    2) /ruleta inspect   -> (wymaga ruleta.admin / OP)
+#    3) przepisz nazwe / lore / klucz PDC z wyniku ponizej
+#    4) /ruleta reload
+# ----------------------------------------------------------
+banknote:
+  enabled: true
+  material: "PAPER"               # material banknotu (puste = dowolny)
+  name-contains: ""               # fragment nazwy BEZ kolorow, np. "$"
+  name-regex: ""                  # regex dla nazwy BEZ kolorow, np. "^\\$[0-9.,]+$"
+  lore-contains: "PaperMoney note" # fragment lore BEZ kolorow
+  pdc-key: ""                     # np. "papermoney:worth" (tylko jesli /ruleta inspect pokazal taki klucz)
+
+# ----------------------------------------------------------
+#  Czytelne nazwy materialow w komunikatach (opcjonalne).
+#  Brak wpisu = nazwa automatyczna (np. "Diamond Ore").
+# ----------------------------------------------------------
+item-names:
+  COAL: "Wegiel"
+  COAL_ORE: "Ruda wegla"
+  DEEPSLATE_COAL_ORE: "Ruda wegla (deepslate)"
+  RAW_COPPER: "Surowa miedz"
+  COPPER_INGOT: "Sztabka miedzi"
+  COPPER_ORE: "Ruda miedzi"
+  DEEPSLATE_COPPER_ORE: "Ruda miedzi (deepslate)"
+  RAW_IRON: "Surowe zelazo"
+  IRON_INGOT: "Sztabka zelaza"
+  IRON_ORE: "Ruda zelaza"
+  DEEPSLATE_IRON_ORE: "Ruda zelaza (deepslate)"
+  RAW_GOLD: "Surowe zloto"
+  GOLD_INGOT: "Sztabka zlota"
+  GOLD_ORE: "Ruda zlota"
+  DEEPSLATE_GOLD_ORE: "Ruda zlota (deepslate)"
+  NETHER_GOLD_ORE: "Ruda zlota z Netheru"
+  REDSTONE: "Redstone"
+  REDSTONE_ORE: "Ruda redstone"
+  DEEPSLATE_REDSTONE_ORE: "Ruda redstone (deepslate)"
+  LAPIS_LAZULI: "Lazuryt"
+  LAPIS_ORE: "Ruda lazurytu"
+  DEEPSLATE_LAPIS_ORE: "Ruda lazurytu (deepslate)"
+  EMERALD: "Szmaragd"
+  EMERALD_ORE: "Ruda szmaragdu"
+  DEEPSLATE_EMERALD_ORE: "Ruda szmaragdu (deepslate)"
+  DIAMOND: "Diament"
+  DIAMOND_ORE: "Ruda diamentu"
+  DEEPSLATE_DIAMOND_ORE: "Ruda diamentu (deepslate)"
+  NETHERITE_INGOT: "Sztabka netherytu"
+  NETHERITE_SCRAP: "Zlom netherytu"
+  ANCIENT_DEBRIS: "Pradawne szczatki"
+  QUARTZ: "Kwarc"
+  NETHER_QUARTZ_ORE: "Ruda kwarcu"
+
+# ----------------------------------------------------------
+#  Komunikaty na czacie po losowaniu
+#  Placeholdery: {player} {amount} {item} {bet_color} {win_amount} {result_color}
+# ----------------------------------------------------------
+broadcast-messages:
+  win: "&6[Ruletka] &fGracz &e{player} &fpostawil &b{amount}x {item} &fna {bet_color} &fi &a&lWYGRAL &b{win_amount}x {item}&f! (Wypadlo: {result_color}&f)"
+  lose: "&6[Ruletka] &fGracz &e{player} &fpostawil &b{amount}x {item} &fna {bet_color} &fi &c&lPRZEGRAL&f! (Wypadlo: {result_color}&f)"
+
+# ----------------------------------------------------------
+#  Pozostale komunikaty
+# ----------------------------------------------------------
+messages:
+  prefix: "&6[Ruletka] &f"
+  no-permission: "&cNie masz uprawnien."
+  only-player: "&cTa komenda jest tylko dla graczy."
+  invalid-item: "&cTrzymaj w glownej rece rude, surowiec albo banknot Paper Money!"
+  already-spinning: "&cJuz grasz w ruletke!"
+  item-changed: "&cPrzedmiot w rece sie zmienil - anulowano."
+  inventory-full: "&eCzesc wygranej wypadla pod Twoje nogi (pelny ekwipunek)."
+  pending-delivered: "&aOdebrano wygrana z ruletki, ktora padla gdy byles offline."
+  reloaded: "&aPrzeladowano konfiguracje."
